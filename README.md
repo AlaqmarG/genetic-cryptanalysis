@@ -119,4 +119,4 @@ Experiment results include:
 
 ---
 
-*Built with ❤️ for cryptanalysis research*
+*Built by Alaqmar Gandhi for Brock University (COSC 3P71)*
