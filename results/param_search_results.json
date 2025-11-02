@@ -1,0 +1,626 @@
+[
+  {
+    "crossover_rate": 0.6,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.2072660028945161,
+    "dataset_fitnesses": {
+      "Data1": 0.08627373493975903,
+      "Data2": 0.32825827084927317
+    },
+    "best_chromosomes": {
+      "Data1": "thisgsasupersecurepassword",
+      "Data2": "xnbtitlxgeejcpieimipippplqcphvfalehyalii"
+    }
+  },
+  {
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.2334473088682196,
+    "dataset_fitnesses": {
+      "Data1": 0.0852984738955823,
+      "Data2": 0.3815961438408569
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "npnqpbpiiujmtqjvblettn-tcfhaqtluceiexiit"
+    }
+  },
+  {
+    "crossover_rate": 1.0,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.23365322974120403,
+    "dataset_fitnesses": {
+      "Data1": 0.08494982597054886,
+      "Data2": 0.3823566335118592
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersepurepassword",
+      "Data2": "knatititgeejctitimipfppjlucghvpeliseakic"
+    }
+  },
+  {
+    "crossover_rate": 0.5,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.23571443990703955,
+    "dataset_fitnesses": {
+      "Data1": 0.08569633199464524,
+      "Data2": 0.38573254781943384
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersechrepassqord",
+      "Data2": "npnqpbpiiujmtgivblettn-tcfhqrtluceiexiit"
+    }
+  },
+  {
+    "crossover_rate": 1.0,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.26796659079060436,
+    "dataset_fitnesses": {
+      "Data1": 0.08248669344042836,
+      "Data2": 0.45344648814078037
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "kcltitituiejcpitimipippjlucphvpaiiseakic"
+    }
+  },
+  {
+    "crossover_rate": 0.6,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.26872078815645134,
+    "dataset_fitnesses": {
+      "Data1": 0.10043903614457832,
+      "Data2": 0.4370025401683244
+    },
+    "best_chromosomes": {
+      "Data1": "ihesisasupersecurepassqord",
+      "Data2": "xnntitlpgiaorfxjmlipawpisucyhvpelesirktc"
+    }
+  },
+  {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.26919893769415837,
+    "dataset_fitnesses": {
+      "Data1": 0.08378746987951805,
+      "Data2": 0.4546104055087987
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasuperseaureiassword",
+      "Data2": "kcltitaafiatrpitmyiaippjlucghvpaieseauic"
+    }
+  },
+  {
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.2698494525923126,
+    "dataset_fitnesses": {
+      "Data1": 0.08300369477911644,
+      "Data2": 0.45669521040550876
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersecureparsqord",
+      "Data2": "kcltitiafiejctitimiaippjlucghvpeiesuaktc"
+    }
+  },
+  {
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.2704067315628236,
+    "dataset_fitnesses": {
+      "Data1": 0.09013477911646585,
+      "Data2": 0.4506786840091813
+    },
+    "best_chromosomes": {
+      "Data1": "thisilasupersepurepassword",
+      "Data2": "knltitaageeicpitiyipfppjlucphvpaiituakic"
+    }
+  },
+  {
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.2705638960432395,
+    "dataset_fitnesses": {
+      "Data1": 0.08550297188755018,
+      "Data2": 0.45562482019892886
+    },
+    "best_chromosomes": {
+      "Data1": "thisisafupersecurepassqord",
+      "Data2": "npnbpbpiiujmpgjvbltttxtcfhvr-tluceiexiit"
+    }
+  },
+  {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.2705737544823517,
+    "dataset_fitnesses": {
+      "Data1": 0.08498313253012048,
+      "Data2": 0.45616437643458296
+    },
+    "best_chromosomes": {
+      "Data1": "thvsisasupersecurepassqord",
+      "Data2": "npnqpbpiiujmtqivbbettiicfhqr-tluceiexiit"
+    }
+  },
+  {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.2710033406361995,
+    "dataset_fitnesses": {
+      "Data1": 0.08979030789825972,
+      "Data2": 0.4522163733741393
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersepurepassqord",
+      "Data2": "kcbuitaaiiatcpitimipipvklucphfealiteakic"
+    }
+  },
+  {
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.2717080821321501,
+    "dataset_fitnesses": {
+      "Data1": 0.08689322623828648,
+      "Data2": 0.45652293802601374
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasuperseaurepassword",
+      "Data2": "knatitaaieejcpwtimiaippoluczhvpeiesuakic"
+    }
+  },
+  {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.271726717223395,
+    "dataset_fitnesses": {
+      "Data1": 0.08760471218206158,
+      "Data2": 0.45584872226472833
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "knltitaaieajceitimiaippjlucghvpeiisuakic"
+    }
+  },
+  {
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.2717461359644136,
+    "dataset_fitnesses": {
+      "Data1": 0.08956235609103079,
+      "Data2": 0.45392991583779646
+    },
+    "best_chromosomes": {
+      "Data1": "thvsmsasupersepurepassword",
+      "Data2": "knwtitaagiajcfitiyipippjlucphvpelisuakic"
+    }
+  },
+  {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.2722776945066673,
+    "dataset_fitnesses": {
+      "Data1": 0.08402623828647923,
+      "Data2": 0.46052915072685535
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersepurepassword",
+      "Data2": "kcltititiietcewtiyiaitpilucghvaaletuakic"
+    }
+  },
+  {
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.27260890253183095,
+    "dataset_fitnesses": {
+      "Data1": 0.0838351271753681,
+      "Data2": 0.4613826778882938
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "knauitaageairtitiyiaazpoluigmvaaiituakii"
+    }
+  },
+  {
+    "crossover_rate": 0.6,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.27271893916907103,
+    "dataset_fitnesses": {
+      "Data1": 0.08661204819277106,
+      "Data2": 0.458825830145371
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "npnqpbpiiujmpgjpbletto-tcfhlrtliceiexiit"
+    }
+  },
+  {
+    "crossover_rate": 1.0,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.27289468605357414,
+    "dataset_fitnesses": {
+      "Data1": 0.08564262382864793,
+      "Data2": 0.46014674827850033
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "kcliititiietrtitimiaapposqiphvpeliteakic"
+    }
+  },
+  {
+    "crossover_rate": 0.6,
+    "mutation_rate": 0.02,
+    "overall_avg_fitness": 0.2731348272150064,
+    "dataset_fitnesses": {
+      "Data1": 0.08636663989290495,
+      "Data2": 0.45990301453710786
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "npnqpbpiiujmtgjvblettn-tcfhartluciiexiit"
+    }
+  },
+  {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.2738100507513348,
+    "dataset_fitnesses": {
+      "Data1": 0.08642934404283802,
+      "Data2": 0.4611907574598316
+    },
+    "best_chromosomes": {
+      "Data1": "thisvsasupersepurepasswdrd",
+      "Data2": "knwtitiaueajctitmmipippisucgmvpeliseaktc"
+    }
+  },
+  {
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.27437726258259254,
+    "dataset_fitnesses": {
+      "Data1": 0.08374243641231591,
+      "Data2": 0.46501208875286915
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasucersecurepassqord",
+      "Data2": "ninqpcwiihjmtqmibletuotcfhvr-tsuriieiiit"
+    }
+  },
+  {
+    "crossover_rate": 0.5,
+    "mutation_rate": 0.05,
+    "overall_avg_fitness": 0.2746350442115311,
+    "dataset_fitnesses": {
+      "Data1": 0.08889772423025434,
+      "Data2": 0.4603723641928079
+    },
+    "best_chromosomes": {
+      "Data1": "thgsisasupersecurepassjord",
+      "Data2": "npnqpbpiiujmtgjvbltttntccivr-tlureiexiit"
+    }
+  },
+  {
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.2769299663330701,
+    "dataset_fitnesses": {
+      "Data1": 0.08599202141900937,
+      "Data2": 0.46786791124713084
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersecureeassjord",
+      "Data2": "kclthtatiiajrtwtimipiopjlqcgmvpelettakic"
+    }
+  },
+  {
+    "crossover_rate": 0.5,
+    "mutation_rate": 0.1,
+    "overall_avg_fitness": 0.2817770331517347,
+    "dataset_fitnesses": {
+      "Data1": 0.0882613654618474,
+      "Data2": 0.475292700841622
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersecurepassjord",
+      "Data2": "npnqpbhnvufipggpblettoicfilr-noiceiexiit"
+    }
+  },
+  {
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.2826879983079474,
+    "dataset_fitnesses": {
+      "Data1": 0.0914496921017403,
+      "Data2": 0.4739263045141545
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersecurepassjord",
+      "Data2": "kctuhtiaiiabceitiyibippeyqcphvpeiettaiic"
+    }
+  },
+  {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.2840890428328975,
+    "dataset_fitnesses": {
+      "Data1": 0.09000813922356092,
+      "Data2": 0.4781699464422341
+    },
+    "best_chromosomes": {
+      "Data1": "thisifasupersecurepassqord",
+      "Data2": "kcltmtiafeatcpwtiliaapposucgwveeiesuauti"
+    }
+  },
+  {
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.28488815440287035,
+    "dataset_fitnesses": {
+      "Data1": 0.08485756358768407,
+      "Data2": 0.48491874521805667
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersepurepassqord",
+      "Data2": "knayitipueajieijimfpuppjtqcghvueljseakti"
+    }
+  },
+  {
+    "crossover_rate": 1.0,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.28660025671674205,
+    "dataset_fitnesses": {
+      "Data1": 0.08699576974564925,
+      "Data2": 0.48620474368783484
+    },
+    "best_chromosomes": {
+      "Data1": "thtsisasupersecurepassjord",
+      "Data2": "npnnpiarihfmphjicppafobtfylr-tpuciieiiif"
+    }
+  },
+  {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.28706583133349517,
+    "dataset_fitnesses": {
+      "Data1": 0.09566757697456492,
+      "Data2": 0.4784640856924254
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersepurerassword",
+      "Data2": "xcluqtialiaireitxliaitpblucgmvaenihuakic"
+    }
+  },
+  {
+    "crossover_rate": 0.5,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.28913290931642915,
+    "dataset_fitnesses": {
+      "Data1": 0.08982018741633199,
+      "Data2": 0.48844563121652634
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasupersecurepassjord",
+      "Data2": "knlyhtiqiexnreitiyiwepvkltcpmgpeiehxaksc"
+    }
+  },
+  {
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.15,
+    "overall_avg_fitness": 0.2906987685503554,
+    "dataset_fitnesses": {
+      "Data1": 0.09371603748326639,
+      "Data2": 0.48768149961744445
+    },
+    "best_chromosomes": {
+      "Data1": "thvsisasopersecurepassmord",
+      "Data2": "kcaihtapneljreieiyiahtvisucghviqeilubyic"
+    }
+  },
+  {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.3064081874450108,
+    "dataset_fitnesses": {
+      "Data1": 0.10391207496653279,
+      "Data2": 0.5089042999234888
+    },
+    "best_chromosomes": {
+      "Data1": "uhesisasupersecurepassjord",
+      "Data2": "bnpkktigeeejrtitiyipfpvpsycnmpaalwstasii"
+    }
+  },
+  {
+    "crossover_rate": 1.0,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.3099530331681226,
+    "dataset_fitnesses": {
+      "Data1": 0.10912519410977244,
+      "Data2": 0.5107808722264728
+    },
+    "best_chromosomes": {
+      "Data1": "thisjmasupersecureaassward",
+      "Data2": "npwqzbpabhfmggaomblasnicah-grpluceeeliit"
+    }
+  },
+  {
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.31309543891454616,
+    "dataset_fitnesses": {
+      "Data1": 0.10901070950468542,
+      "Data2": 0.5171801683244069
+    },
+    "best_chromosomes": {
+      "Data1": "thisisasuperfegureiassword",
+      "Data2": "enayptaaiiejrextvmibnipjttcgmipqletjailc"
+    }
+  },
+  {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.31554099351755405,
+    "dataset_fitnesses": {
+      "Data1": 0.12229178045515395,
+      "Data2": 0.5087902065799541
+    },
+    "best_chromosomes": {
+      "Data1": "thesisasupersecureparsword",
+      "Data2": "kmltwpataexyrtitiyiptpvrluccmvoabisuakid"
+    }
+  },
+  {
+    "crossover_rate": 0.6,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.3160745615258791,
+    "dataset_fitnesses": {
+      "Data1": 0.11426468540829986,
+      "Data2": 0.5178844376434584
+    },
+    "best_chromosomes": {
+      "Data1": "fhisimasupersiyurepassjord",
+      "Data2": "ainlytaeiefmtgjobbtppi-btllerpaustveitiy"
+    }
+  },
+  {
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.31665362514070566,
+    "dataset_fitnesses": {
+      "Data1": 0.11329552878179383,
+      "Data2": 0.5200117214996175
+    },
+    "best_chromosomes": {
+      "Data1": "thesisasupersecurepassworv",
+      "Data2": "ecbtitikgiayrfxtimeybpbblucympoareloaylc"
+    }
+  },
+  {
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.32199715470911955,
+    "dataset_fitnesses": {
+      "Data1": 0.12475036144578314,
+      "Data2": 0.519243947972456
+    },
+    "best_chromosomes": {
+      "Data1": "thepiyasusersepurepassword",
+      "Data2": "koatitpaueejrpmtmqiqiuvosulnhvfalesuaxiw"
+    }
+  },
+  {
+    "crossover_rate": 0.5,
+    "mutation_rate": 0.2,
+    "overall_avg_fitness": 0.32895421643728695,
+    "dataset_fitnesses": {
+      "Data1": 0.13407293172690762,
+      "Data2": 0.5238355011476663
+    },
+    "best_chromosomes": {
+      "Data1": "thtsisasupersecureaassjord",
+      "Data2": "ecxnetjloqhccpwetyjpeepcstcgmvpjlisubuic"
+    }
+  },
+  {
+    "crossover_rate": 1.0,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.3589120184896689,
+    "dataset_fitnesses": {
+      "Data1": 0.203694672021419,
+      "Data2": 0.5141293649579188
+    },
+    "best_chromosomes": {
+      "Data1": "tbrsesefupersenurepnmswdrd",
+      "Data2": "npnrptpnpejmphpplstabotichfr-nptqeielicz"
+    }
+  },
+  {
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.37170498967049015,
+    "dataset_fitnesses": {
+      "Data1": 0.21458800535475234,
+      "Data2": 0.528821973986228
+    },
+    "best_chromosomes": {
+      "Data1": "ttvctmasupersepvretwfsrkrd",
+      "Data2": "tcqoluaxgpaivtiammcuatabtucmhwfelehtlhii"
+    }
+  },
+  {
+    "crossover_rate": 0.95,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.3718214448203423,
+    "dataset_fitnesses": {
+      "Data1": 0.22185295850066936,
+      "Data2": 0.5217899311400153
+    },
+    "best_chromosomes": {
+      "Data1": "ttvhtmasupersepurepksswdrd",
+      "Data2": "btauluaxatpiotxztmceaoposuchhwaeseherdii"
+    }
+  },
+  {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.37184128847960063,
+    "dataset_fitnesses": {
+      "Data1": 0.21688765729585008,
+      "Data2": 0.5267949196633512
+    },
+    "best_chromosomes": {
+      "Data1": "ttesimahupersecurellcspbrd",
+      "Data2": "tnaiycaxfeaivtipmmceaelbsyczhppelehtldii"
+    }
+  },
+  {
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.3735520305757588,
+    "dataset_fitnesses": {
+      "Data1": 0.22064829986613116,
+      "Data2": 0.5264557612853864
+    },
+    "best_chromosomes": {
+      "Data1": "ttedemasupersepureabgspkrd",
+      "Data2": "npaqpipnaljmpqgpsmpebeycjigr-ypoteoeliit"
+    }
+  },
+  {
+    "crossover_rate": 0.6,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.4192084627210705,
+    "dataset_fitnesses": {
+      "Data1": 0.27531378848728244,
+      "Data2": 0.5631031369548585
+    },
+    "best_chromosomes": {
+      "Data1": "tbmsimetupehsenhreplsspnrd",
+      "Data2": "lnculuaxpieivtxpcycpktaisuchhwjtlehelvic"
+    }
+  },
+  {
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.42530278908032026,
+    "dataset_fitnesses": {
+      "Data1": 0.28135737617135204,
+      "Data2": 0.5692482019892885
+    },
+    "best_chromosomes": {
+      "Data1": "ttidbmwyupelseuqrbtafsrord",
+      "Data2": "newrycpjucpmqhbpxlqiae-bvvwmtyjonehxliit"
+    }
+  },
+  {
+    "crossover_rate": 0.5,
+    "mutation_rate": 0.0,
+    "overall_avg_fitness": 0.45342468342126474,
+    "dataset_fitnesses": {
+      "Data1": 0.32051014725568944,
+      "Data2": 0.5863392195868401
+    },
+    "best_chromosomes": {
+      "Data1": "tbhsiaasefersenunepmfszerd",
+      "Data2": "nporpcpnmewiphbpsspaae-bziwmtopoqeaxlmij"
+    }
+  }
+]
