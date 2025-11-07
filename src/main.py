@@ -20,8 +20,8 @@ import datetime
 import concurrent.futures
 import threading
 from multiprocessing import Manager
-from ga import genetic_algorithm, load_data
-from rt_plot import start_realtime_plot
+from util.ga import genetic_algorithm, load_data
+from util.rt_plot import start_realtime_plot
 import random
 
 def plot_results(results, timestamp, experiment_dir):
@@ -33,7 +33,7 @@ def plot_results(results, timestamp, experiment_dir):
         json.dump(results, f, indent=2)
     print(f"Results saved to: {results_path}")
 
-def run_single_experiment(dataset_name, key_len, encrypted, crossover_type, crossover_rate, mutation_rate, param_name, progress_queue):
+def run_single_experiment(dataset_name, key_len, encrypted, crossover_type, crossover_rate, mutation_rate, param_name, run, progress_queue):
     """
     Run a single GA experiment with real-time plotting.
 
@@ -45,12 +45,13 @@ def run_single_experiment(dataset_name, key_len, encrypted, crossover_type, cros
         crossover_rate (float): Crossover probability.
         mutation_rate (float): Mutation probability.
         param_name (str): Parameter set name.
+        run (int): Run number for this combination.
         progress_queue: Multiprocessing queue for updates.
 
     Returns:
         dict: Result dictionary with fitness data.
     """
-    seed = random.randint(0, 2**32 - 1)
+    seed = hash((dataset_name, crossover_type, crossover_rate, mutation_rate, param_name, run, os.urandom(4))) % 2**31
     best, best_fit, avg_fit = genetic_algorithm(
         crossover_rate,
         mutation_rate,
@@ -65,7 +66,8 @@ def run_single_experiment(dataset_name, key_len, encrypted, crossover_type, cros
         seed=seed,
         patience=50,
         epsilon=1e-4,
-        dynamic_stop=True
+        dynamic_stop=True,
+        run_id=run
     )
     return {
         'seed': seed,
@@ -90,7 +92,7 @@ def main():
     data2_key_len, data2_encrypted = load_data(data2_path)
 
     datasets = {
-        'Data1': (data1_key_len, data1_encrypted),
+        # 'Data1': (data1_key_len, data1_encrypted),
         'Data2': (data2_key_len, data2_encrypted)
     }
 
@@ -105,6 +107,10 @@ def main():
 
     crossovers = ['uniform', 'pmx']
 
+    num_runs_per_combo = 5  # Number of runs per parameter combination
+
+    total_combos = len(datasets) * len(crossovers) * len(param_sets)
+
     print("Experiments starting...")
 
     # Prepare tasks
@@ -112,7 +118,8 @@ def main():
     for dataset_name, (key_len, encrypted) in datasets.items():
         for crossover in crossovers:
             for params in param_sets:
-                tasks.append((dataset_name, key_len, encrypted, crossover, params['crossover_rate'], params['mutation_rate'], params['name']))
+                for run in range(num_runs_per_combo):
+                    tasks.append((dataset_name, key_len, encrypted, crossover, params['crossover_rate'], params['mutation_rate'], params['name'], run))
 
     results = {dataset: {crossover: {} for crossover in crossovers} for dataset in datasets}
 
@@ -120,11 +127,10 @@ def main():
         with concurrent.futures.ProcessPoolExecutor() as executor:
             future_to_task = {}
             for task in tasks:
-                dataset_name, key_len, encrypted, crossover, cr, mr, param_name = task
+                dataset_name, key_len, encrypted, crossover, cr, mr, param_name, run = task
                 future = executor.submit(
                     run_single_experiment,
-                    dataset_name, key_len, encrypted, crossover, cr, mr, param_name,
-                    progress_queue
+                    dataset_name, key_len, encrypted, crossover, cr, mr, param_name, run, progress_queue
                 )
                 future_to_task[future] = (dataset_name, crossover, param_name)
 
@@ -146,7 +152,7 @@ def main():
     # Get results dir
     results_dir = os.path.join(os.path.dirname(__file__), '..', 'results')
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    experiment_dir = os.path.join(results_dir, f'experiment_{timestamp}')
+    experiment_dir = os.path.join(results_dir, 'Discovery', f'experiment_{timestamp}')
     os.makedirs(experiment_dir, exist_ok=True)
 
     # Manager queue for inter-process updates
@@ -158,7 +164,7 @@ def main():
         pool_thread.start()
 
         # Run the realtime plotter on the main thread (blocks until window closed)
-        start_realtime_plot(progress_queue, experiment_dir, timestamp)
+        start_realtime_plot(progress_queue, experiment_dir, timestamp, total_combos)
 
         # Ensure pool thread finished
         pool_thread.join()

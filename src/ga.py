@@ -202,7 +202,7 @@ def mutate(chromosome, mutation_rate):
             genes[i] = random.choice(string.ascii_lowercase + '-')
     return Chromosome(chromosome.length, ''.join(genes))
 
-def genetic_algorithm(crossover_rate, mutation_rate, encrypted_text, chrom_length, crossover_type, progress_queue, setting, dataset_name_arg, max_gen=1000, pop_size=200, seed=42, patience=50, epsilon=1e-4, dynamic_stop=True):
+def genetic_algorithm(crossover_rate, mutation_rate, encrypted_text, chrom_length, crossover_type, progress_queue, setting, dataset_name_arg, max_gen=1000, pop_size=200, seed=42, patience=50, epsilon=1e-4, dynamic_stop=True, run_id=None):
     """
     Run the genetic algorithm to find the best key for decryption.
 
@@ -245,6 +245,10 @@ def genetic_algorithm(crossover_rate, mutation_rate, encrypted_text, chrom_lengt
     best_so_far = float('inf')
     patience_counter = 0
     
+    # Send an initial progress ping so the plot appears immediately
+    if real_time_plot and progress_queue:
+        progress_queue.put((setting, crossover_type, dataset_name_arg, [0], [], [], run_id))
+    
     for gen in range(max_gen):
         # Record stats
         fitnesses = [c.fitness for c in population if c.fitness is not None]
@@ -266,7 +270,7 @@ def genetic_algorithm(crossover_rate, mutation_rate, encrypted_text, chrom_lengt
         if real_time_plot:
             generations = list(range(1, len(best_fitness_per_gen) + 1))
             if progress_queue and gen % progress_update_interval == 0 and gen > 0:
-                progress_queue.put((setting, crossover_type, dataset_name_arg, generations, best_fitness_per_gen, avg_fitness_per_gen))
+                progress_queue.put((setting, crossover_type, dataset_name_arg, generations, best_fitness_per_gen, avg_fitness_per_gen, run_id))
         
         # Create new population
         new_population = []
