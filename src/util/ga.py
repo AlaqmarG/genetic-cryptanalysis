@@ -8,7 +8,7 @@ operators, mutation, selection, and real-time plotting capabilities.
 
 import random
 import string
-from evaluation import fitness
+from util.evaluation import fitness
 
 class Chromosome:
     """
