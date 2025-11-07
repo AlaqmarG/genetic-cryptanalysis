@@ -35,6 +35,11 @@ All commands run from the project root directory.
 **Description:** Runs parallel GA experiments with realtime plotting. Tests 5 parameter sets across uniform/PMX crossover and both datasets. Opens matplotlib window with live fitness curves and progress tables. Saves results to timestamped folder in `results/`.  
 **Runtime:** ⏱️ ~10-30 minutes depending on hardware.
 
+#### `src/test.py`
+**Command:** `python src/test.py`  
+**Description:** Runs a single GA experiment with easily customizable parameters at the top of the file. Shows realtime plotting of fitness evolution (best and average curves) plus a live table of current generation, best, and average fitness. Saves results and plot to `results/Tests/single_[timestamp]/`.  
+**Runtime:** ⏱️ ~1-5 minutes depending on parameters.
+
 ## 📁 Project Structure
 
 ```
