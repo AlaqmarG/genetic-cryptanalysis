@@ -92,7 +92,7 @@ def main():
     data2_key_len, data2_encrypted = load_data(data2_path)
 
     datasets = {
-        # 'Data1': (data1_key_len, data1_encrypted),
+        'Data1': (data1_key_len, data1_encrypted),
         'Data2': (data2_key_len, data2_encrypted)
     }
 
