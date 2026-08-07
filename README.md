@@ -1,70 +1,121 @@
+```
+   5'- A==T - G≡≡C - T==A - C≡≡G - A==T - G≡≡C - T==A - C≡≡G -3'
+        |      |      |      |      |      |      |      |
+   3'- T==A - C≡≡G - A==T - G≡≡C - T==A - C≡≡G - A==T - G≡≡C -5'
+
+              G E N E T I C   C R Y P T A N A L Y S I S
+       evolving a population of keys until one of them breaks the cipher
+```
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:1a1a40,100:00b09b&height=220&section=header&text=Genetic%20Cryptanalysis&fontSize=48&fontColor=39ff14&fontAlignY=35&desc=Evolving%20keys%20to%20break%20the%20Vigenere%20cipher&descAlignY=55&descSize=18&animation=fadeIn" width="100%"/>
-
-[![Python](https://img.shields.io/badge/Python-3.7+-39ff14?style=for-the-badge&logo=python&logoColor=white&labelColor=0f0c29)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-00b09b?style=for-the-badge&labelColor=0f0c29)](LICENSE)
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&logo=github&labelColor=0f0c29)](https://github.com/AlaqmarG/genetic-cryptanalysis)
-
-*No key. No dictionary. Just a population of random strings learning to sound like English.*
+[![Python](https://img.shields.io/badge/Python-3.7+-39ff14?labelColor=1a1a2e)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-00b09b?labelColor=1a1a2e)](LICENSE)
+[![Algorithm](https://img.shields.io/badge/Algorithm-Genetic-ff6ec7?labelColor=1a1a2e)](#the-loop)
 
 </div>
 
 ---
 
-## What's happening here
+## Lab notebook, entry 1
 
-A **Vigenere cipher** shifts each letter of a message by a key that repeats over and over. Crack the key and the whole message falls open — but the key space is enormous, and there's no gradient to climb toward it directly.
-
-So this project doesn't search for the key. It **evolves** one.
-
-A population of candidate keys — random strings of letters — gets scored purely by *how English the text looks once decrypted with them*. No dictionary, no known plaintext, no cheating: just how closely the resulting letter frequencies match the natural distribution of English (`e` and `t` common, `q` and `z` rare). Keys that decrypt into something more English-shaped survive and breed; the rest get discarded. Generation over generation, gibberish gives way to structure, and a legible key emerges from noise.
+No key. No dictionary. No known plaintext. Just a **Vigenère cipher** and a population of random strings that get scored on one thing: how English the text looks once you decrypt with them. Letter frequencies close to natural English (`e` and `t` common, `q` and `z` rare) score well; noise doesn't. Score well and you survive to breed. Generation over generation, gibberish gives way to structure, and a legible key climbs out of the noise.
 
 ```
-random-key  →  decrypt  →  score against English letter frequencies  →  select, breed, mutate  →  repeat
+random key  →  decrypt  →  score against English letter frequencies  →  select · breed · mutate  →  repeat
 ```
 
-## Watching it think
+## The loop
 
-Run an experiment and a live dashboard opens: fitness curves dropping generation by generation as the population converges, side-by-side comparisons across crossover strategies and datasets, and a table ticking over with the current best and average fitness in real time. It's less "run a script" and more "watch a population learn."
+Every run is the same cycle, spun until fitness stops improving:
+
+```mermaid
+flowchart TD
+    A(["Gen 0: Initialize<br/>random population"]) --> B["Evaluate Fitness<br/>(English letter-frequency match)"]
+    B --> C["Select<br/>(tournament)"]
+    C --> D{"Crossover"}
+    D -->|Uniform| E["Recombine genes"]
+    D -->|PMX| E
+    E --> F["Mutate<br/>(random gene flips)"]
+    F --> B
+    B -.->|fitness stalls<br/>for N generations| G(["Converged Key"])
+
+    style A fill:#1a1a2e,stroke:#39ff14,color:#39ff14
+    style G fill:#1a1a2e,stroke:#ff6ec7,color:#ff6ec7
+```
+
+Tournament selection picks parents, crossover recombines their genes, mutation nudges a few letters at random, and elitism keeps the strongest chromosomes from vanishing between generations. Runs stop early once the best fitness stalls for a set number of generations (patience), rather than grinding to a fixed limit.
+
+## Field notes: two runs, generation by generation
+
+Real series pulled from `results/Discovery/experiment_20251107_025154/experiment_results_20251107_025154.json` — lower fitness is better.
+
+**Run A — `Data1`, 26-letter key, uniform crossover**
+
+| Generation | Best fitness | What the population looks like |
+|---|---|---|
+| Gen 0 | 0.6191 | Random letters, no structure |
+| Gen 10 | 0.3736 | Frequency profile starting to drift toward English |
+| Gen 20 | 0.1959 | Recognizable fragments forming |
+| Gen 30 | 0.1270 | Most of the key locked in |
+| Gen 60 | 0.0815 | Converged — plateaus for the rest of the run |
+
+Converged key: `thgsisasupersecurepassjord` — decrypts the ciphertext to something one substitution away from *"this is a super secure password"*. Two genes (`g`→`i`, `j`→`w`) never got corrected because they cost the fitness function almost nothing to leave wrong.
+
+**Run B — `Data2`, 40-letter key (with `-` wildcard genes), PMX crossover**
+
+| Generation | Best fitness | What the population looks like |
+|---|---|---|
+| Gen 0 | 0.6582 | Random letters, no structure |
+| Gen 100 | 0.3363 | First coherent substrings appear |
+| Gen 300 | 0.1904 | Long correct runs, still noisy edges |
+| Gen 500 | 0.1342 | Mostly stable |
+| Gen 700 | 0.1137 | Converged |
+
+Converged key: `sup--ercalifka-g-ilis-ticqopiplidocious-` — the `-` genes are wildcard positions the algorithm learned to leave inert, and the rest spells out `supercalifragilisticexpialidocious` with a handful of residual mismatches. A longer, harder key takes PMX roughly 7x the generations that uniform crossover needed on the shorter one above — see [Two ways to recombine a key](#two-ways-to-recombine-a-key) for why.
+
+## Specimens
 
 <div align="center">
+
 <img src="results/Discovery/experiment_20251107_025154/discovery_graph.png" width="90%" alt="Realtime GA fitness evolution across parameter sets"/>
-<br/><sub>Five parameter sets × two crossover operators × two datasets, tracked live as populations converge.</sub>
-</div>
 
-<div align="center">
-<img src="results/Tests/single_20251107_145840/single_run_20251107_145840.png" width="60%" alt="Single GA run fitness curve"/>
-<br/><sub>A single run — best (solid) and average (dashed) fitness dropping as the key sharpens.</sub>
-</div>
+<sub>**Specimen 1** — `experiment_20251107_025154`. Five parameter sets (crossover/mutation rate combinations `a`–`e`) × two crossover operators × two datasets, five seeded runs each, tracked live as every population converges in parallel.</sub>
 
-Each generation: tournament selection picks parents, crossover recombines their genes, mutation nudges a few letters at random, and elitism keeps the strongest chromosomes from vanishing. Runs stop early once fitness stalls for a set number of generations, rather than grinding to a fixed limit.
+<br/><br/>
+
+<img src="results/Tests/single_20251107_145840/single_run_20251107_145840.png" width="65%" alt="Single GA run fitness curve, best and average"/>
+
+<sub>**Specimen 2** — `single_20251107_145840`. One isolated run, best (solid) vs. average (dashed) population fitness dropping as the key sharpens generation by generation.</sub>
+
+</div>
 
 ## Two ways to recombine a key
 
-- **Uniform crossover** — for every letter position, independently decide which parent contributes it. Aggressive mixing, no structural bias.
-- **PMX (Partially Mapped Crossover)** — swaps a contiguous segment between parents and repairs the rest through a mapping so relative positioning survives the swap. Classic order-preserving crossover borrowed from permutation problems.
+- **Uniform crossover** — for every letter position, independently decide which parent contributes it. Aggressive mixing, no structural bias. Fast to converge on short keys (Run A above: ~60 generations).
+- **PMX (Partially Mapped Crossover)** — swaps a contiguous segment between parents and repairs the rest through a mapping so relative positioning survives the swap. Order-preserving, borrowed from permutation problems. Slower to settle but held together better on the longer 40-letter key (Run B above: ~700 generations).
 
-Both are pitted against each other across every experiment, alongside a sweep of crossover and mutation rates, so the plots double as a small study in *which evolutionary pressure actually finds the key fastest*.
+Both are pitted against each other across every experiment, alongside a sweep of crossover and mutation rates (`a` through `e`), so `discovery_graph.png` doubles as a small study in which evolutionary pressure finds the key fastest.
 
 ## Under the hood
 
 | Piece | Role |
 |---|---|
-| `src/util/evaluation.py` | Vigenere encrypt/decrypt + the English-frequency fitness function |
-| `src/util/ga.py` | Chromosomes, selection, crossover operators, mutation, the evolution loop |
+| `src/util/evaluation.py` | Vigenère encrypt/decrypt + the English-frequency fitness function |
+| `src/util/ga.py` | Chromosomes, tournament selection, crossover operators, mutation, the evolution loop |
 | `src/util/rt_plot.py` | Realtime matplotlib dashboard fed by a multiprocessing queue |
 | `src/main.py` | Parallel sweep across parameter sets, crossovers, and datasets |
 | `src/test.py` | Single tunable run for quickly poking at one configuration |
 
-Everything runs from the project root (`python src/main.py` for the full parallel sweep, `python src/test.py` for one configurable run) — no other setup beyond `pip install matplotlib numpy`.
+```
+python src/main.py     # full parallel sweep, writes results/Discovery/
+python src/test.py     # one configurable run, writes results/Tests/
+```
+
+No setup beyond `pip install matplotlib numpy`. Everything runs from the project root.
 
 ---
 
 <div align="center">
-
-*Built by Alaqmar Gandhi for Brock University (COSC 3P71)*
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00b09b,50:1a1a40,100:0f0c29&height=100&section=footer" width="100%"/>
-
+<sub>Built by Alaqmar Gandhi for Brock University (COSC 3P71)</sub>
 </div>
