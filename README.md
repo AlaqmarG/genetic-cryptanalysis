@@ -1,108 +1,70 @@
-# 🧬 Genetic Cryptanalysis Project
+<div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![GitHub](https://img.shields.io/badge/GitHub-Repo-black.svg)](https://github.com/AlaqmarG/genetic-cryptanalysis)
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:1a1a40,100:00b09b&height=220&section=header&text=Genetic%20Cryptanalysis&fontSize=48&fontColor=39ff14&fontAlignY=35&desc=Evolving%20keys%20to%20break%20the%20Vigenere%20cipher&descAlignY=55&descSize=18&animation=fadeIn" width="100%"/>
 
-## 📋 Overview
+[![Python](https://img.shields.io/badge/Python-3.7+-39ff14?style=for-the-badge&logo=python&logoColor=white&labelColor=0f0c29)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-00b09b?style=for-the-badge&labelColor=0f0c29)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&logo=github&labelColor=0f0c29)](https://github.com/AlaqmarG/genetic-cryptanalysis)
 
-This project uses a **Genetic Algorithm** to break Vigenere cipher encryption. It evolves populations of candidate keys to find those that produce decrypted text closest to English language patterns, measured by letter frequency analysis.
+*No key. No dictionary. Just a population of random strings learning to sound like English.*
 
-🔍 **Key Features:**
-- Parallel GA execution with realtime visualization
-- Multiple crossover operators (Uniform & PMX)
-- Live plotting with progress tables
-- Automated result saving and analysis
-
-## 🚀 Getting Started
-
-### 📦 Requirements
-- 🐍 Python 3.7+
-- 📊 matplotlib
-- 🔢 numpy
-
-Install dependencies:
-```bash
-pip install matplotlib numpy
-```
-
-### 🎯 Runnable Files
-
-All commands run from the project root directory.
-
-#### `src/main.py`
-**Command:** `python src/main.py`  
-**Description:** Runs parallel GA experiments with realtime plotting. Tests 5 parameter sets across uniform/PMX crossover and both datasets. Opens matplotlib window with live fitness curves and progress tables. Saves results to timestamped folder in `results/`.  
-**Runtime:** ⏱️ ~10-30 minutes depending on hardware.
-
-#### `src/test.py`
-**Command:** `python src/test.py`  
-**Description:** Runs a single GA experiment with easily customizable parameters at the top of the file. Shows realtime plotting of fitness evolution (best and average curves) plus a live table of current generation, best, and average fitness. Saves results and plot to `results/Tests/single_[timestamp]/`.  
-**Runtime:** ⏱️ ~1-5 minutes depending on parameters.
-
-## 📁 Project Structure
-
-```
-genetic-cryptanalysis/
-├── 📂 data/                    # Encrypted datasets
-│   ├── Data1.txt              # 26-char key ciphertexts
-│   └── Data2.txt              # 40-char key ciphertexts
-├── 📂 src/                     # Source code
-│   ├── main.py                # 🎯 Main experiments
-│   └── util/                  # Utility modules
-│       ├── evaluation.py      # 🔍 Fitness functions
-│       ├── ga.py              # 🧬 GA implementation
-│       └── rt_plot.py         # 📊 Realtime plotting
-├── 📂 results/                 # Output files
-│   └── experiment_*/          # Timestamped results
-├── 📂 references/              # Assignment materials
-└── .gitignore
-```
-
-## 📖 Usage
-
-### 🧪 Running Experiments
-Execute the main experiment suite:
-```bash
-python src/main.py
-```
-
-**What happens:**
-- 🔄 Loads both datasets
-- 🧬 Runs GA with 5 parameter sets (a-e)
-- 🔀 Tests uniform and PMX crossover
-- 📊 Displays realtime plots with fitness evolution
-- 💾 Saves results to `results/experiment_[timestamp]/`
-
-## 📊 Results Interpretation
-
-### 🏆 Fitness Score
-Lower values = better keys (closer to English frequencies)
-
-### 📋 Parameter Sets
-| Set | Crossover Rate | Mutation Rate | Notes |
-|-----|---------------|---------------|-------|
-| **a** | 1.0 | 0.0 | High crossover, no mutation |
-| **b** | 1.0 | 0.1 | High crossover, moderate mutation |
-| **c** | 0.9 | 0.0 | Moderate crossover, no mutation |
-| **d** | 0.9 | 0.1 | Moderate crossover, moderate mutation |
-| **e** | 0.6 | 0.1 | ⭐ **Optimal** (from search) |
-
-### 🔄 Crossover Types
-- **Uniform**: Random gene swapping
-- **PMX**: Preserves relative ordering
-
-### 📄 Datasets
-- **Data1**: Shorter 26-character keys
-- **Data2**: Longer 40-character keys
-
-### 📈 Sample Output
-Experiment results include:
-- 🏅 Best chromosomes (decrypted keys)
-- 📈 Fitness evolution over generations
-- 📊 Comparative performance tables
-- 🖼️ Final plot PNGs
+</div>
 
 ---
 
+## What's happening here
+
+A **Vigenere cipher** shifts each letter of a message by a key that repeats over and over. Crack the key and the whole message falls open — but the key space is enormous, and there's no gradient to climb toward it directly.
+
+So this project doesn't search for the key. It **evolves** one.
+
+A population of candidate keys — random strings of letters — gets scored purely by *how English the text looks once decrypted with them*. No dictionary, no known plaintext, no cheating: just how closely the resulting letter frequencies match the natural distribution of English (`e` and `t` common, `q` and `z` rare). Keys that decrypt into something more English-shaped survive and breed; the rest get discarded. Generation over generation, gibberish gives way to structure, and a legible key emerges from noise.
+
+```
+random-key  →  decrypt  →  score against English letter frequencies  →  select, breed, mutate  →  repeat
+```
+
+## Watching it think
+
+Run an experiment and a live dashboard opens: fitness curves dropping generation by generation as the population converges, side-by-side comparisons across crossover strategies and datasets, and a table ticking over with the current best and average fitness in real time. It's less "run a script" and more "watch a population learn."
+
+<div align="center">
+<img src="results/Discovery/experiment_20251107_025154/discovery_graph.png" width="90%" alt="Realtime GA fitness evolution across parameter sets"/>
+<br/><sub>Five parameter sets × two crossover operators × two datasets, tracked live as populations converge.</sub>
+</div>
+
+<div align="center">
+<img src="results/Tests/single_20251107_145840/single_run_20251107_145840.png" width="60%" alt="Single GA run fitness curve"/>
+<br/><sub>A single run — best (solid) and average (dashed) fitness dropping as the key sharpens.</sub>
+</div>
+
+Each generation: tournament selection picks parents, crossover recombines their genes, mutation nudges a few letters at random, and elitism keeps the strongest chromosomes from vanishing. Runs stop early once fitness stalls for a set number of generations, rather than grinding to a fixed limit.
+
+## Two ways to recombine a key
+
+- **Uniform crossover** — for every letter position, independently decide which parent contributes it. Aggressive mixing, no structural bias.
+- **PMX (Partially Mapped Crossover)** — swaps a contiguous segment between parents and repairs the rest through a mapping so relative positioning survives the swap. Classic order-preserving crossover borrowed from permutation problems.
+
+Both are pitted against each other across every experiment, alongside a sweep of crossover and mutation rates, so the plots double as a small study in *which evolutionary pressure actually finds the key fastest*.
+
+## Under the hood
+
+| Piece | Role |
+|---|---|
+| `src/util/evaluation.py` | Vigenere encrypt/decrypt + the English-frequency fitness function |
+| `src/util/ga.py` | Chromosomes, selection, crossover operators, mutation, the evolution loop |
+| `src/util/rt_plot.py` | Realtime matplotlib dashboard fed by a multiprocessing queue |
+| `src/main.py` | Parallel sweep across parameter sets, crossovers, and datasets |
+| `src/test.py` | Single tunable run for quickly poking at one configuration |
+
+Everything runs from the project root (`python src/main.py` for the full parallel sweep, `python src/test.py` for one configurable run) — no other setup beyond `pip install matplotlib numpy`.
+
+---
+
+<div align="center">
+
 *Built by Alaqmar Gandhi for Brock University (COSC 3P71)*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00b09b,50:1a1a40,100:0f0c29&height=100&section=footer" width="100%"/>
+
+</div>
