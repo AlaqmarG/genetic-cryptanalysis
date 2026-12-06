@@ -37,7 +37,7 @@ Parameter sets used in `main.py`:
 
 From the committed run in `results/Discovery/experiment_20251107_025154/`:
 
-- Data1, uniform crossover, sets b and d: best fitness 0.081 in every run. The best keys are close to `thisisasupersecurepassword` (for example `thgsisasupersecurepassjord`).
+- Data1, uniform crossover: set d reached best fitness 0.0815 in all 5 runs; set b reached 0.0815 in 4 of 5 runs and 0.0836 in the other. The best keys (for example `thgsisasupersecurepassjord`) are close to `thisisasupersecurepassword`.
 - Data2: most runs stall around 0.45 to 0.5. The best runs are PMX at about 0.095 to 0.147.
 - No parameter set is clearly best in this run.
 
@@ -45,6 +45,14 @@ From the committed run in `results/Discovery/experiment_20251107_025154/`:
 
 - Data2 is mostly not solved.
 - PMX is designed for permutations, and Vigenere keys can repeat letters, so it can produce odd offspring here.
-- No tests and no license file.
+- No tests.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 Alaqmar Gandhi
